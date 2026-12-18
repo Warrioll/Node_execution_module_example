@@ -22,7 +22,7 @@ function send(res, status, body) {
 
 function handleFast(req, res) {
   const start = Date.now();
-  send(res, 200, { durationInS: (Date.now() - start)/1000 });
+  send(res, 200, { time_total: (Date.now() - start)/1000 });
 }
 
 
@@ -30,7 +30,7 @@ function handleAsync(req, res) {
   const delay = 3000;
   const start = Date.now();
   setTimeout(() => {
-    send(res, 200, {durationInS: (Date.now() - start)/1000, delay:delay });
+    send(res, 200, {time_total: (Date.now() - start)/1000, delay:delay });
   }, delay);
 }
 
@@ -39,7 +39,7 @@ function handleBlocking(req, res, url) {
   const start = Date.now();
   fib(FIB_DEFAULT); 
   send(res, 200, {
-    durationInS: (Date.now() - start)/1000
+    time_total: (Date.now() - start)/1000
   });
 }
 
@@ -49,7 +49,7 @@ async function handleFile(req, res) {
   try {
     await fsp.readFile(DATA_FILE);
     send(res, 200, {
-      durationInS: (Date.now() - start)/1000
+      time_total: (Date.now() - start)/1000
     });
   } catch (err) {
     send(res, 500, { error: err.message });
@@ -62,7 +62,7 @@ function handleWorker(req, res, url) {
   const worker = new Worker(path.join(__dirname, 'worker.js'), { workerData: { n: FIB_DEFAULT } });
   worker.once('message', (result) => {
     send(res, 200, {
-      durationInS: (Date.now() - start)/1000,
+      time_total: (Date.now() - start)/1000,
     });
   });
   worker.once('error', (err) => send(res, 500, { error: err.message }));
@@ -100,3 +100,4 @@ server.listen(PORT, () => {
   console.log(`Serwer działa: http://localhost:${PORT}`);
   console.log('Endpointy: ' + Object.keys(routes).join(', '));
 });
+
