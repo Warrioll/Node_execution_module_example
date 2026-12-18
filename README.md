@@ -11,3 +11,9 @@ Aby uruchomić aplikację, należy:
 ```
 node server.js
 ```
+
+# Informacja o projekcie
+
+Autor: Karol Nowak
+
+Projekt uczelniany przygotowany w ramach przedmiotu „Zastosowania informatyki” na Politechnice Rzeszowskiej.
